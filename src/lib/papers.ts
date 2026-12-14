@@ -140,6 +140,13 @@ export const PAPERS: Paper[] = [
         url: 'https://www.ncqa.org/hedis/data-submission/hedis-data-submission-timeline/',
         accessed: '2026-12-14',
       },
+      {
+        n: 13,
+        title: 'HEDIS MY 2026 Audit Timeline',
+        publisher: 'National Committee for Quality Assurance',
+        url: 'https://wpcdn.ncqa.org/www-prod/wp-content/uploads/HEDIS-MY2026-Audit-Timeline.pdf',
+        accessed: '2026-12-14',
+      },
     ],
   },
 ];
