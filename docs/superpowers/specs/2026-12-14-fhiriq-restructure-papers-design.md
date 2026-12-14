@@ -187,19 +187,39 @@ Gene pastes it in himself. Whether to list his current full-time role there is h
 - Add RxGenie (rxgenie.us, returns 200 on 2026-12-14; private repo) to the "Currently live" list as a live demo.
 - Add the paper rules: sources, confidentiality, Gene approves each paper, MDX location.
 
-## Questions only Gene can answer
+## Decided by Gene on 2026-12-14
 
-1. **First paper.** Which one, and what does it start from? Options:
-   - A new Stars paper written from public sources and Open Quality.
-   - A sourced rewrite of the GenAI paper, focused on AI on FHIR.
-   - A rural health and interoperability paper.
-   - "Getting Started with FHIR-Based HEDIS Measurement", if it is his own and not NCQA's.
-2. **NCQA drafts.** May any SOW1 material be adapted, or are those drafts off-limits?
-3. **Assessment offer.** Length and starting price.
-4. **Stars offer scope.** The existing measure review traces eCQM/HEDIS measures through CQL and SQL. A Stars lead also cares about CAHPS, HOS, Part D adherence and cut points. Does the Stars area sell the measure review as it is, or a broader Stars review? This sets what the Stars page and papers may promise.
-5. **Folding in.** Confirm that rural health and TEFCA/HIE are papers under interoperability assessments.
-6. **Products in a commercial frame.** Is it OK for the open-source projects to appear next to paid offers on topic pages? This is the CLAUDE.md change above.
-7. **Capability statement (phase 3).** The legal entity (FHIR IQ or Vestel AI LLC), SAM/UEI registration, NAICS codes, any certifications. None of it is invented.
+- **First paper:** health plan quality and Stars, written from public sources only.
+- **NCQA drafts:** off-limits. The SOW1 drafts are not adapted, quoted or used as an outline.
+- **"Getting Started with FHIR-Based HEDIS Measurement":** not used either. Its origin is unconfirmed, and Gene's mail has no record of it.
+
+## The first paper (phase 1)
+
+- **Reader:** a health plan quality or Stars lead.
+- **Sources:** public sources only, each fetched and cited at writing time. These include:
+  - the CMS Star Ratings Technical Notes and the current Rate Announcement;
+  - published cut points and measure weights;
+  - NCQA's public HEDIS digital measurement pages;
+  - the CMS dQM and FHIR materials;
+  - Open Quality's own published packages.
+- **Scope (my call):**
+  - what is changing in how Stars measures are produced, with digital and FHIR-based measurement as the thread;
+  - what a plan can check in its own data before the numbers are final.
+
+  It can name CAHPS, HOS and Part D measures where the public sources do. It does not promise work on them.
+- **Ending (my call):**
+  - "Book a call", via `ContactCTA`;
+  - the existing digital quality measure review named as the engagement it leads to;
+  - no new or broadened offer until Gene settles the Stars offer scope (question 1 below).
+- **Review:** Gene approves the text before it merges.
+
+## Questions still open (needed before phase 2 or 3, not phase 1)
+
+1. **Stars offer scope (phase 2).** The existing measure review traces eCQM/HEDIS measures through CQL and SQL. A Stars lead also cares about CAHPS, HOS, Part D adherence and cut points. Is the Stars offer the measure review as it is, or a broader Stars review?
+2. **Assessment offer (phase 2).** Length and starting price.
+3. **Folding in (phase 2).** Confirm that rural health and TEFCA/HIE are papers under interoperability assessments.
+4. **Products in a commercial frame (phase 2).** Is it OK for the open-source projects to appear next to paid offers on topic pages? This is the CLAUDE.md change above.
+5. **Capability statement (phase 3).** The legal entity (FHIR IQ or Vestel AI LLC), SAM/UEI registration, NAICS codes, any certifications. Gene's mail has no SAM.gov record. None of it is invented.
 
 ## Left to the builder
 
