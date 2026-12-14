@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "check:claims": "node scripts/check-claims.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types 'tests/**/*.test.mjs'"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0",
