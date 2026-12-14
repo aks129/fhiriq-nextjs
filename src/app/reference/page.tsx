@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import Reveal from '@/components/Reveal';
 import PageAnalytics from '@/components/PageAnalytics';
 import ContactCTA from '@/components/ContactCTA';
+import { papersNewestFirst, AREA_LABELS } from '@/lib/papers';
 
 /**
  * The reference desk.
@@ -186,6 +187,44 @@ export default function ReferencePage() {
               These are written from implementation work, not from reading the
               spec back to you. No signup, no gate.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------ papers */}
+      <section className="border-t border-line">
+        <div className={`${SHELL} py-16 md:py-24`}>
+          <div className="grid min-w-0 gap-8 md:grid-cols-[8.5rem_minmax(0,1fr)] md:gap-12">
+            <p className="label label-bright md:pt-3">00 / Papers</p>
+            <div className="min-w-0">
+              <h2 className="text-title tracking-tight text-fg">Papers</h2>
+              <p className="measure mt-5 text-lg leading-relaxed text-fg-2">
+                Sourced write-ups from public documents, with every figure
+                traced to where it came from.
+              </p>
+              <ul className="mt-10 grid min-w-0 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+                {papersNewestFirst()
+                  .slice(0, 3)
+                  .map((p) => (
+                    <li key={p.slug} className="min-w-0">
+                      <Card
+                        e={{
+                          href: `/reference/papers/${p.slug}`,
+                          kind: AREA_LABELS[p.area],
+                          title: p.title,
+                          desc: p.abstract,
+                        }}
+                      />
+                    </li>
+                  ))}
+              </ul>
+              <Link
+                href="/reference/papers"
+                className="mt-6 inline-block border-b border-line-3 pb-0.5 text-sm text-fg-2 transition-colors hover:border-fg hover:text-fg"
+              >
+                All papers
+              </Link>
+            </div>
           </div>
         </div>
       </section>

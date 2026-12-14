@@ -36,13 +36,14 @@ const RULES = [
   [/calendar\.app\.google/, 'Use PERSON.bookingUrl', ['src/lib/profile.ts']],
   [/SmartHealthConnect|FHIRspective|AgentInterOp|Agent Interop|fhirquiz|FHIR Quiz|InteropGame|FHIRSquire|\bFPAS\b|Plumly/i, 'Archived project; do not advertise it'],
   [/claude-3-5-sonnet|claude-3-opus/, 'Retired model id'],
+  [/\bSOW ?\d+\b|prepared (by [^.]* )?for NCQA/i, 'Client deliverable; papers use public sources only'],
 ];
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p, out);
-    else if (/\.(tsx?|mjs|js)$/.test(name)) out.push(p);
+    else if (/\.(tsx?|mjs|js|mdx)$/.test(name)) out.push(p);
   }
   return out;
 }
