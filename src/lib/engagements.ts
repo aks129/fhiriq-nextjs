@@ -45,7 +45,7 @@ export const REVIEWS: Engagement[] = [
     id: 'measure-review',
     name: 'Digital quality measure review',
     forWho:
-      'Quality and informatics teams whose eCQM or HEDIS numbers they need to defend.',
+      'Quality and informatics teams who need to defend their eCQM or HEDIS numbers.',
     price: 'From $5K',
     duration: '2 to 4 weeks',
     deliverables: [
