@@ -5,22 +5,131 @@ export const metadata = paperMetadata('stars-digital-measurement')
 
 export default function Layout({ children }) { return <PaperLayout slug="stars-digital-measurement">{children}</PaperLayout> }
 
-## What Stars measures
+A Medicare Star Rating is a weighted average of measure stars. CMS sets the cut points for those stars only after every contract has reported. Two heavily weighted clinical measures are also changing. NCQA plans to remove the hybrid chart-review method from HEDIS and move those measures to electronic clinical data. This paper describes how CMS built the current Star Ratings and what the move to digital measurement changes in the data. It then lists what a plan can check in its own data for the measurement year now ending, before the plan locks it. Facts come from CMS and NCQA documents, cited by number. Where I give my own judgment, I say so.
 
-Placeholder paragraph, replaced when the paper is written.<Cite n={1} />
+## What a Star Rating is built from
 
-## Where the data comes from
+CMS published the 2027 Medicare Advantage and Part D Star Ratings on October 8, 2026, and they will affect 2028 quality bonus payments.<Cite n={1} /> CMS rates an MA-PD contract on up to 43 unique measures, an MA-only contract on up to 32, and a standalone PDP on up to 13.<Cite n={1} /> The 2027 Star Ratings use data primarily from measurement year 2025.<Cite n={2} /> A rating published in October 2026 therefore mostly describes care and service in calendar year 2025.<Cite n={2} />
 
-Placeholder paragraph, replaced when the paper is written.<Cite n={1} />
+### Where the measures come from
 
-## Where digital measurement touches Stars
+Each measure in the 2027 Technical Notes names its primary data source.<Cite n={2} /> The clinical measures come from HEDIS submissions, which a HEDIS auditor reviews. Member experience comes from the CAHPS survey. The physical and mental health outcome measures come from the Health Outcomes Survey (HOS). The Part D adherence and medication safety measures come from Prescription Drug Event data. Complaints, disenrollment, appeals and call center measures come from CMS administrative data and from CMS contractors.<Cite n={2} />
 
-Placeholder paragraph, replaced when the paper is written.<Cite n={1} />
+This paper is about the HEDIS part. That is the part a plan computes from its own claims and clinical data, and it is the part NCQA is changing.
 
-## What I could not check
+### Weights
 
-Placeholder paragraph, replaced when the paper is written.<Cite n={1} />
+CMS computes the Part C and Part D summary ratings and the overall rating as weighted averages of the measure stars.<Cite n={2} /> For 2027 the weights are:<Cite n={2} />
 
-## What to do with this
+- improvement measures: 5<Cite n={2} />
+- outcome and intermediate outcome measures: 3<Cite n={2} />
+- patient experience, complaints and access measures: 2<Cite n={2} />
+- process measures: 1<Cite n={2} />
 
-Placeholder paragraph, replaced when the paper is written.<Cite n={1} />
+A new measure gets a weight of 1 in its first year, whatever its category.<Cite n={2} /> So a plan's Controlling Blood Pressure and Diabetes Care (Blood Sugar Controlled) results each count three times as much as Breast Cancer Screening.<Cite n={2} />
+
+### Cut points
+
+For most measures other than CAHPS, CMS does not use fixed thresholds. It groups all contracts' scores into five clusters, and the boundaries between clusters become the cut points.<Cite n={2} /> Before clustering, CMS removes outlier scores beyond 3.0 times the interquartile range. It then runs the clustering ten times, each time leaving out a different tenth of the contracts, and averages the ten sets of cut points.<Cite n={2} /> Guardrails cap how far a cut point can move from the prior year: 5 percentage points for measures on a 0 to 100 scale.<Cite n={2} /> Measures that are new, or that changed substantively and have been in the ratings three years or less, get the outlier removal and the averaging but not the guardrail.<Cite n={2} />
+
+CAHPS measures use a different method. To get 5 stars, a contract's score must be at or above the 80th percentile and statistically significantly above the national average, with a reliability condition.<Cite n={2} />
+
+CMS recalculates cut points every year from that year's performance.<Cite n={1} /> A plan therefore cannot know its star on a clustered measure until all contracts have reported. For the 2027 Diabetes Care (Blood Sugar Controlled) measure, a rate below 59% earned 1 star and a rate of 92% or higher earned 5 stars.<Cite n={2} />
+
+Two adjustments follow the weighted average. A reward factor of up to 0.4 goes to contracts with a high mean and a low variance across their measure stars.<Cite n={2} /> The Categorical Adjustment Index (CAI) then adds to or subtracts from the result.<Cite n={2} />
+
+### What changed for 2027
+
+The weights of Improving or Maintaining Physical Health and Improving or Maintaining Mental Health rose from 1 to 3.<Cite n={2} /> Two measures entered as new measures: Concurrent Use of Opioids and Benzodiazepines, and Polypharmacy: Use of Multiple Anticholinergic Medications in Older Adults. A respecified Care for Older Adults (Functional Status Assessment) measure returned, and a respecified Colorectal Cancer Screening measure replaced the legacy one.<Cite n={2} /> CMS retired Care for Older Adults (Pain Assessment) and Medication Reconciliation Post-Discharge. The MTM Program Completion Rate for CMR measure moved to the display page for measurement years 2025 and 2026.<Cite n={2} />
+
+The Excellent Health Outcomes for All (EHO4all) reward, also called the Health Equity Index reward, is not part of the 2027 Star Ratings. The CY 2027 Advance Notice of January 26, 2026 noted CMS's proposal to remove it.<Cite n={3} /> The CY 2027 Rate Announcement of April 6, 2026 confirmed that CMS will not implement it and will keep the historical reward factor.<Cite n={4} />
+
+For context on where plans landed: about 37% of MA-PD contracts (188 contracts) earned 4 stars or more overall.<Cite n={1} /> About 71% of MA-PD enrollees are in contracts that will have 4 or more stars in 2027.<Cite n={1} />
+
+## What is changing in how the measures are produced
+
+Two Star measures already depend on electronic clinical data. The 2027 Technical Notes give them their ECDS names: Breast Cancer Screening (BCS-E) and Colorectal Cancer Screening (COL-E).<Cite n={2} /> NCQA moved Breast Cancer Screening to reporting through Electronic Clinical Data Systems (ECDS) only in measurement year 2023, and Colorectal Cancer Screening in measurement year 2024.<Cite n={5} />
+
+### What ECDS changes
+
+ECDS is a HEDIS reporting method. It defines which data sources and which types of structured data a measure may use.<Cite n={6} /> NCQA's FAQ sets out the differences from the traditional methods:<Cite n={6} />
+
+- **Population.** ECDS and traditional administrative reporting calculate the measure on the full member population. Hybrid reporting uses a systematic sample of members.
+- **Supplemental data.** Under the traditional methods, non-administrative data can add numerator and required exclusion information only. Under ECDS, it can identify any element of the specification, including the denominator.
+- **Format.** ECDS requires structured electronic formats with standard layouts for all data.
+- **Sharing.** ECDS data must be accessible to the member and the member's care team on request.
+
+### The hybrid sunset
+
+NCQA's stated goal is to remove the hybrid specification and reporting method from HEDIS by measurement year 2029.<Cite n={5} /> As of measurement year 2027, seven HEDIS measures still allowed hybrid reporting.<Cite n={5} /> NCQA's proposed timeline, updated December 2026, includes these measures that feed the Star Ratings:<Cite n={5} />
+
+- **Controlling High Blood Pressure:** ECDS added in measurement year 2025, ECDS only in 2029.<Cite n={5} />
+- **Glycemic Status Assessment for Patients With Diabetes:** ECDS added in measurement year 2027, ECDS only in 2029.<Cite n={5} /> CMS calculates the Star measure Diabetes Care (Blood Sugar Controlled) from this HEDIS measure.<Cite n={2} />
+- **Transitions of Care:** ECDS added in measurement year 2028, ECDS only in 2029.<Cite n={5} />
+- **Care for Older Adults:** retirement in measurement year 2029.<Cite n={5} />
+
+In the 2027 Star Ratings, the blood pressure and blood sugar measures each carry a weight of 3.<Cite n={2} /> Transitions of Care and the two Care for Older Adults measures each carry a weight of 1.<Cite n={2} />
+
+CMS described the same blood sugar path in its own documents. The CY 2027 Advance Notice said NCQA plans to run the hybrid and ECDS versions in parallel for measurement years 2027 and 2028.<Cite n={3} /> The ECDS-only measure then replaces the hybrid one in measurement year 2029.<Cite n={3} /> The Rate Announcement repeated this. It also reported that commenters urged NCQA and CMS to assess feasibility and validity, and to extend the transition period if needed.<Cite n={4} /> For Transitions of Care, the Rate Announcement says NCQA plans to test in 2026, implement updates for measurement year 2028, and move to ECDS-only reporting in measurement year 2029.<Cite n={4} />
+
+The Rate Announcement also states the rule that governs how fast any of this reaches the ratings. New measures and measures with substantive specification changes must go through rulemaking and stay on the display page for at least two years before they become Star Ratings measures.<Cite n={4} /> CMS issued the Rate Announcement on April 6, 2026, before NCQA's December 2026 timeline update. None of the CMS documents I cite here says what the Care for Older Adults retirement means for the two Star measures built on it.
+
+### ECDS is not the same thing as digital HEDIS
+
+NCQA describes the two as related but not synonymous. ECDS is a reporting standard. A digital quality measure (dQM), in NCQA's description, is computer-interpretable, standards-based FHIR and CQL measure content that specifies the measure in full.<Cite n={5} /> NCQA calls its FHIR and CQL measure suite Digital HEDIS. It describes the output as patient-level JSON that can feed reporting, analytics and care-gap work.<Cite n={7} />
+
+On the CMS side, the eCQI Resource Center states that CMS's goal is to move all quality measures used in its reporting programs to dQMs.<Cite n={8} /> In the CMS model, QI-Core profiles carry the clinical data and CQL carries the logic. The FHIR Quality Measure implementation guide represents the measure, and the Data Exchange for Quality Measures (DEQM) guide carries results as MeasureReport resources.<Cite n={9} />
+
+NCQA does not specify a method or file format for exchanging clinical data between the plan and the point of care, though it encourages HL7 standards such as FHIR.<Cite n={6} /> My reading is that ECDS changes which data counts and the structure it needs. Digital HEDIS changes how NCQA delivers the measure logic. A plan can make the first change without the second.
+
+I build Open Quality, an open corpus that ships 52 CMS eCQM packages for the 2026 reporting year under a CC0 license.<Cite n={10} /> It does not contain HEDIS logic, because NCQA holds the copyright on those specifications.<Cite n={10} /> CMS eCQMs and HEDIS are different measure sets. I mention Open Quality because, in my experience, the hard part is the same for both: getting clinical data into a standard model and checking it against computable logic.
+
+## Where plan numbers go wrong
+
+I spent five years in quality analytics at UPMC Health Plan, where HEDIS measure analysis was part of the work. I later led analytics on FHIR data at b.well Connected Health. What follows separates the published rules, which I cite, from what I have seen go wrong, which is my judgment.
+
+CMS treats data problems as performance problems. If a HEDIS auditor assigns a measure a Biased Rate (BR) or Not Reported (NR) designation, the contract gets 1 star for that measure.<Cite n={2} /> The same applies if the patient-level data files are not submitted and validated by the deadline. It also applies if the summary-level value differs substantially from the patient-level data.<Cite n={2} />
+
+### Data source coverage
+
+NCQA's ECDS categories are EHR and personal health records, HIEs and clinical registries, case management systems, and administrative data.<Cite n={5} /> Administrative data includes claims for all services incurred, whether paid, suspended, pending or denied.<Cite n={5} /> NCQA requires an audit of all data used for HEDIS reporting. Clinical, registry and case management sources follow the supplemental data validation requirements.<Cite n={6} /> Data abstracted from medical records can count for ECDS only if the plan stores it in structured formats with standard layouts.<Cite n={6} />
+
+In my experience, the most common gap is uneven coverage. A plan receives lab results electronically from some labs and practices and not others. The measured rate then reflects which feeds exist as much as which members received care. Hybrid chart review has covered part of that gap for the sampled members. NCQA's stated aim in phasing out hybrid is to ease the burden of manual record retrieval.<Cite n={5} /> When hybrid ends, chart retrieval stops covering the gap.
+
+### Missing results count against the plan
+
+The Blood Sugar Controlled metric counts members whose most recent HbA1c is greater than 9%, or who were not tested during the measurement year, as the failing group. CMS reverse-scores it for public reporting.<Cite n={2} /> A member who had the test, but whose result did not reach the plan's data, counts the same as a member in poor control. In my experience, this is where a plan's rate and its clinical reality differ most, and it is the first thing I check on this measure.
+
+### Specification and value set versions
+
+Each HEDIS measure built from plan data in the 2027 Technical Notes points to one edition: the NCQA HEDIS Measurement Year 2025 Technical Specifications, Volume 2.<Cite n={2} /> Specifications also change within a year. NCQA posted its HEDIS Measurement Year 2026 Technical Specifications Announcement on March 31, 2026, three months into the measurement year.<Cite n={11} /> In my experience, version drift between tools is a common cause of rates that do not reconcile. An internal dashboard may use last year's value sets. A vendor engine may run a different edition from the analyst's own check. A rate built on the wrong edition can look plausible and still be wrong.
+
+### Measurement periods
+
+One Star Ratings year mixes measurement periods. In the 2027 Star Ratings, the HEDIS measures use January 1 to December 31, 2025.<Cite n={2} /> The HOS outcome measures use July 14 to November 3, 2025.<Cite n={2} /> The Annual Flu Vaccine measure, from CAHPS, uses March to May 2026.<Cite n={2} /> A team that tracks all of its measures on one calendar will misread some of them.
+
+### Who is in the denominator
+
+CMS reports Star Ratings data at the contract level.<Cite n={2} /> Some exclusions depend on CMS files rather than on the plan's own records. Blood Sugar Controlled, for example, excludes members 66 and older who lived long-term in an institution during the measurement year.<Cite n={2} /> The LTI flag in the Monthly Membership Detail Data File identifies those members.<Cite n={2} /> CMS excludes contracts with fewer than 500 enrollees in the July 2025 enrollment report from that measure.<Cite n={2} /> In my experience, mismatches between the plan's eligibility data and the CMS files explain a share of unexpected denominator changes. They are cheap to find before submission and slow to explain after it.
+
+## What a plan can check in its own data now
+
+Measurement year 2026 ends in two weeks, and it feeds the 2028 Star Ratings.<Cite n={4} /> For measurement year 2026, NCQA's timeline sets the HEDIS plan-lock for June 1, 2027. Finalized HEDIS results, the signed attestation, and the patient-level detail file for CMS's vendor are due June 15, 2027.<Cite n={12} /> CMS then runs two plan previews: the first in August for the numeric data, the second in September for preliminary stars. Final ratings follow in October.<Cite n={4} /> CMS has also announced the review deadlines for the 2028 Star Ratings. The deadline to request a review of 2026 Complaints Tracking Module data is March 31, 2027.<Cite n={4} /> For the administrative data behind the Part D Patient Safety measures, it is May 18, 2027.<Cite n={4} />
+
+That leaves the months before the June deadline to find problems in measurement year 2026 HEDIS data while the plan can still fix them.<Cite n={12} /> These are the checks I would run, in order:
+
+1. **Map your measures.** For your contract type, list every Star measure with its data source, weight and measurement period from the Technical Notes.<Cite n={2} /> Put the weight-3 HEDIS measures at the top.
+2. **Reproduce the rates yourself.** For each HEDIS measure with a weight of 3,<Cite n={2} /> compute the rate from member-level data, independently of the certified engine or vendor. Then reconcile the two to the member. CMS gives 1 star when the summary-level value differs substantially from the patient-level data.<Cite n={2} />
+3. **Split the blood sugar failures.** Separate members with a result greater than 9% from members with no result.<Cite n={2} /> Pull a sample of the no-result members and look for a test in any source you do not yet ingest.
+4. **Inventory every supplemental and ECDS source.** For each one, record its NCQA category, its format, its audit status, its date coverage, and the practices or labs it covers.<Cite n={6} /> A practice or lab missing from every source is a gap in the rate.
+5. **Confirm specification and value set editions.** Every tool that produces or checks a rate should run measurement year 2026 specifications, including the March 31, 2026 update.<Cite n={11} />
+6. **Reconcile exclusions to CMS files.** Compare your hospice, institutional and I-SNP exclusions to the flags in the CMS membership files that the specification names.<Cite n={2} />
+7. **Run ECDS beside hybrid where both exist.** Controlling High Blood Pressure has had an ECDS counterpart since measurement year 2025,<Cite n={5} /> so a plan can already compare the two. Glycemic Status Assessment gets its ECDS version in measurement year 2027.<Cite n={5} /> The gap between your hybrid rate and your ECDS rate shows how much of your result depends on chart retrieval. That dependence goes away by measurement year 2029 on NCQA's timeline.<Cite n={5} />
+8. **Estimate stars as a range.** Use the prior year's cut points only as a guide. CMS recalculates cut points every year, the guardrail allows them to move up to 5 percentage points, and new measures have no guardrail.<Cite n={2} />
+9. **Try one measure on FHIR.** Take one measure and express its source data as QI-Core resources, the data model CMS uses for dQMs.<Cite n={9} /> The exercise shows quickly which data elements you hold in structured form and which you do not.
+
+None of these checks needs a new platform. Most need a member-level extract, the specification, and someone who can read both.
+
+## Where this leaves a quality team
+
+The 2027 changes that move ratings now are in the weights and the measure list. The digital transition moves on a longer clock: NCQA's dates run to measurement year 2029,<Cite n={5} /> and CMS must take substantive changes through rulemaking and the display page.<Cite n={4} /> The work it requires starts earlier than that clock suggests. A plan that already reconciles its own rates to the member, and knows which sources cover which members, will feel ECDS-only reporting as a change in method. A plan that depends on chart retrieval to close gaps will feel it as a drop in its rates. The checks above tell you which of the two describes your plan.
