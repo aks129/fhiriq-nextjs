@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
+  pageExtensions: ["ts", "tsx", "md", "mdx"],
   // A stray ~/package-lock.json makes Next infer the home folder as the
   // workspace root, which makes local Turbopack builds crawl. Pin it here.
   turbopack: { root: __dirname },
@@ -88,4 +90,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// No remark/rehype plugins: Turbopack needs serializable options and none are needed.
+const withMDX = createMDX();
+
+export default withMDX(nextConfig);
