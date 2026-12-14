@@ -53,7 +53,7 @@ export const PAPERS: Paper[] = [
     published: '2026-12-14',
     checked: '2026-12-14',
     abstract:
-      'CMS published the 2027 Star Ratings on October 8, 2026, mostly from measurement year 2025 data. Two HEDIS measures that each carry a weight of 3, Controlling Blood Pressure and Blood Sugar Controlled, are moving to ECDS-only reporting. NCQA\'s timeline puts that change in measurement year 2029. This paper explains how CMS assembles a rating, using CMS and NCQA documents, and what the digital transition changes in the data. It describes where I have seen plan rates go wrong, and gives a checklist a quality team can run before measurement year 2026 HEDIS results are due in June 2027.',
+      'Two weight-3 Star measures, Controlling Blood Pressure and Blood Sugar Controlled, rest on HEDIS measures that NCQA proposes to move to ECDS-only reporting in measurement year 2029. I explain what that changes and what a plan can check now.',
     ending: { kind: 'offer', engagementId: 'measure-review' },
     sources: [
       {
@@ -196,6 +196,25 @@ export function paperProblems(papers: Paper[], engagementIds: string[]): string[
     if (p.ending.kind === 'offer' && !engagementIds.includes(p.ending.engagementId)) {
       out.push(`${id}: unknown engagement "${p.ending.engagementId}"`);
     }
+  }
+  return out;
+}
+
+const CITE_RE = /<Cite\s+n=\{(\d+)\}\s*\/>/g;
+
+/** Checks a paper's MDX: every <Cite n={k} /> is well formed and in 1..sourceCount, and every source is cited. */
+export function citeProblems(mdx: string, sourceCount: number): string[] {
+  const out: string[] = [];
+  const cited = new Set<number>();
+  for (const m of mdx.matchAll(CITE_RE)) cited.add(Number(m[1]));
+  const strict = [...mdx.matchAll(CITE_RE)].length;
+  const loose = (mdx.match(/<Cite\b/g) ?? []).length;
+  if (loose !== strict) out.push(`${loose - strict} <Cite> tag(s) not in the form <Cite n={k} />`);
+  for (const k of cited) {
+    if (k < 1 || k > sourceCount) out.push(`cites [${k}], but sources run 1..${sourceCount}`);
+  }
+  for (let n = 1; n <= sourceCount; n++) {
+    if (!cited.has(n)) out.push(`source ${n} is never cited`);
   }
   return out;
 }

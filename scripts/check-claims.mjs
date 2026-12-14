@@ -48,7 +48,8 @@ function walk(dir, out = []) {
   return out;
 }
 
-const isComment = (line) => /^\s*(\/\/|\*|\/\*|\{\/\*)/.test(line);
+// In MDX a line starting with `*` is a bullet or **bold** copy, so only `{/*` counts there.
+const isComment = (line, mdx) => (mdx ? /^\s*\{\/\*/ : /^\s*(\/\/|\*|\/\*|\{\/\*)/).test(line);
 
 let failures = 0;
 for (const file of walk(SRC)) {
@@ -56,7 +57,7 @@ for (const file of walk(SRC)) {
   readFileSync(file, 'utf8')
     .split('\n')
     .forEach((line, i) => {
-      if (isComment(line)) return;
+      if (isComment(line, file.endsWith('.mdx'))) return;
       for (const [re, why, allow = []] of RULES) {
         if (allow.includes(rel)) continue;
         if (re.test(line)) {

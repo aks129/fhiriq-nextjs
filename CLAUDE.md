@@ -20,7 +20,7 @@ npm run build            # production build (Turbopack)
 npm start                # serve the production build
 npm run lint             # ESLint
 npm run typecheck        # tsc --noEmit
-npm test                 # Node's built-in runner; the paper registry tests (tests/papers.test.mjs)
+npm test                 # Node's built-in runner; paper registry and cite checks (tests/papers.test.mjs); also runs as prebuild
 npm run check:claims     # banned-claims scan; also runs as prebuild, so a hit fails the Vercel build
 ```
 

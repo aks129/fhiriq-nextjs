@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
-import { PAPERS, paperProblems, formatPaperDate, papersNewestFirst } from '../src/lib/papers.ts';
+import { existsSync, readFileSync } from 'node:fs';
+import { PAPERS, paperProblems, formatPaperDate, papersNewestFirst, citeProblems } from '../src/lib/papers.ts';
 import { REVIEWS, OTHER } from '../src/lib/engagements.ts';
 
 const IDS = [...REVIEWS, ...OTHER].map((e) => e.id);
@@ -20,3 +20,18 @@ test('flags http source', () => assert.ok(paperProblems([{ ...good, sources: [{ 
 test('flags checked before published', () => assert.ok(paperProblems([{ ...good, checked: '2026-11-30' }], IDS).length));
 test('flags malformed date', () => assert.ok(paperProblems([{ ...good, published: '12/01/2026' }], IDS).length));
 test('accepts a good paper', () => assert.deepEqual(paperProblems([good], IDS), []));
+
+const mdxOf = (slug) => readFileSync(`src/app/reference/papers/${slug}/page.mdx`, 'utf8');
+test('every cite matches a source and every source is cited', () => {
+  for (const p of PAPERS) assert.deepEqual(citeProblems(mdxOf(p.slug), p.sources.length), [], p.slug);
+});
+test('flags an uncited source', () => assert.ok(citeProblems('a<Cite n={1} />', 2).some((m) => m.includes('source 2'))));
+test('flags a cite past the last source', () => assert.ok(citeProblems('a<Cite n={1} /> b<Cite n={3} />', 2).some((m) => m.includes('[3]'))));
+test('flags a malformed cite', () => assert.ok(citeProblems('a<Cite n={1} /> b<Cite n="2" />', 2).some((m) => m.includes('not in the form'))));
+test('flags the real paper with a source uncited or a cite out of range', () => {
+  const p = PAPERS[0];
+  const last = p.sources.length;
+  const mdx = mdxOf(p.slug);
+  assert.ok(citeProblems(mdx.replaceAll(`<Cite n={${last}} />`, ''), last).length);
+  assert.ok(citeProblems(`${mdx}\nx<Cite n={${last + 1}} />`, last).length);
+});
