@@ -128,9 +128,9 @@ export const PAPERS: Paper[] = [
       },
       {
         n: 11,
-        title: 'HEDIS Measures and Technical Resources',
+        title: 'HEDIS MY 2026 Volume 2 Technical Update, introductory letter (March 31, 2026)',
         publisher: 'National Committee for Quality Assurance',
-        url: 'https://www.ncqa.org/hedis/measures/',
+        url: 'https://wpcdn.ncqa.org/www-prod/wp-content/uploads/HEDIS-MY-2026-Volume_2_Technical-Update-Intro-Letter.pdf',
         accessed: '2026-12-14',
       },
       {
