@@ -85,10 +85,11 @@ export const EXPERIENCE: Role[] = [
     },
   },
   {
-    org: 'Outcomes',
+    // The employer is deliberately unnamed; describe it by what it is.
+    org: 'Pharmacy management system',
     title: 'Senior Product Manager',
     dates: '2025 – 2026',
-    detail: 'Product management at a national pharmacy data platform.',
+    detail: 'Product management for a national pharmacy management system.',
   },
   {
     // A defined contract engagement, not a standing advisory role.

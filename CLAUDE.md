@@ -136,7 +136,7 @@ The October 2026 QA pass (five reviewer personas: FHIR expert, CMIO buyer, vendo
 | `src/components/ContactCTA.tsx` | Booking and email together, everywhere a page asks for contact |
 | `scripts/check-claims.mjs` | Patterns the site has had to retract; runs before every build |
 
-**Career facts** come from Eugene's own employment record and resume, not from memory. Do not name a current employer. Outcomes (Senior Product Manager) ended in 2026 and appears only as a dated past role.
+**Career facts** come from Eugene's own employment record and resume, not from memory. Do not name a current employer. The 2025–2026 Senior Product Manager role is listed as "Pharmacy management system", never by the employer's name.
 
 **The Google booking page showed "No available times in the next year"** in October 2026, which is why `ContactCTA` always pairs it with email. Check it before making booking the only route anywhere.
 
