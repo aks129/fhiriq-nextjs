@@ -20,10 +20,11 @@ npm run build            # production build (Turbopack)
 npm start                # serve the production build
 npm run lint             # ESLint
 npm run typecheck        # tsc --noEmit
+npm test                 # Node's built-in runner; paper registry and cite checks (tests/papers.test.mjs); also runs as prebuild
 npm run check:claims     # banned-claims scan; also runs as prebuild, so a hit fails the Vercel build
 ```
 
-**There is no test runner.** `seed.spec.ts` at the repo root imports `@playwright/test`, which is not installed, so `npx tsc --noEmit` always reports two errors from that file. Those two are the expected baseline — anything else is yours. `npm run lint` likewise has ~45 pre-existing warnings across untouched routes; the bar is **zero errors and zero new warnings in files you touched**, not a clean global run.
+**The only tests are the paper registry tests (`npm test`).** There is no UI test runner. `seed.spec.ts` at the repo root imports `@playwright/test`, which is not installed, so `npx tsc --noEmit` always reports two errors from that file. Those two are the expected baseline — anything else is yours. `npm run lint` likewise has ~45 pre-existing warnings across untouched routes; the bar is **zero errors and zero new warnings in files you touched**, not a clean global run.
 
 For UI work, verify against real pixels with the Playwright MCP tools (`mcp__plugin_playwright_playwright__*`). They are wired up and are this repo's de-facto QA loop. Note that running `npm run build` while `npm run dev` is live clobbers `.next` and 500s the dev server; restart dev afterwards.
 
@@ -151,6 +152,16 @@ Consequences for anything you add here:
 - `/reference` is the desk and `/agentguide` is the flagship. New technical writing belongs in that structure, not as another orphaned top-level route — which is exactly how `/cqlguide`, `/profilingguide`, `/architectures` and `/mappingguide` ended up invisible.
 - Do not put the reference material behind a signup. Free and ungated is the competitive move; POCP gates some of theirs.
 - Standards details on these pages are **checked against the spec, not recalled**. The SMART v2 scope syntax in `/agentguide` is verified against the SMART App Launch IG; `.rs` and `.read` are not interchangeable and the cruds letters are order-sensitive.
+
+### Papers
+
+White papers live at `/reference/papers/<slug>`, one `page.mdx` per paper under `src/app/reference/papers/<slug>/`, using `PaperLayout`, `Cite` and `PaperEnding`. **`src/lib/papers.ts` is the source of truth**: title, dates, summary and the numbered sources list. The index, the `/reference` shelf and the sitemap read from it, so add a paper there first and `npm test` validates it.
+
+Rules for every paper:
+
+- **Public sources only.** Every number cites a primary source that was fetched while writing, with its access date. Nothing from client work or NCQA drafts goes in, as a source, an outline or a quotation. No client names and no current employer.
+- **No `.reveal` and no signup** on a paper. `npm run check:claims` scans `.mdx` too.
+- **Gene approves each paper's text before merge.** Do not merge a paper PR on a passing build alone.
 
 **Verified credentials** (now in `src/lib/profile.ts`): SQL on FHIR v2 — participant in the HL7 implementation guide (FHIR Infrastructure WG); NCQA — FHIR advisor (contract), 2025 (a defined engagement, not a standing advisory role): strategy for digital content services optimization and AI adoption, plus data quality strategy; b.well Connected Health — Director of Data & Analytics, hired and led their first FHIR team, stood up Analytics on FHIR and mapped the data for the interoperability platform now behind Samsung Health and Fitbit (both partnerships are public and press-released); UPMC Health Plan — 5 years Quality Analytics (Manager, Strategic Data Management & Operations); HL7 FHIR DevDays speaker on HealthClaw; Analytics on FHIR 2025; FHIR Camp 2025; Agents on FHIR weekly working group; early CQL and CQL-to-SQL practitioner.
 

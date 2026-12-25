@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { SITE_URL as BASE } from '@/lib/profile';
+import { PAPERS } from '@/lib/papers';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -14,6 +15,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // The reference desk is the discovery surface competitors do not have,
     // so it and the agent guide are ranked with the primary content.
     { url: `${BASE}/reference`,           changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/reference/papers`,    changeFrequency: 'monthly', priority: 0.8 },
+    ...PAPERS.map((p) => ({
+      url: `${BASE}/reference/papers/${p.slug}`,
+      lastModified: new Date(p.checked),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
     { url: `${BASE}/agentguide`,          changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/consulting`,          changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE}/architectures`,       changeFrequency: 'monthly', priority: 0.5 },

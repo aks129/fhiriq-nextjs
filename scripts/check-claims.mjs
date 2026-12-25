@@ -36,18 +36,20 @@ const RULES = [
   [/calendar\.app\.google/, 'Use PERSON.bookingUrl', ['src/lib/profile.ts']],
   [/SmartHealthConnect|FHIRspective|AgentInterOp|Agent Interop|fhirquiz|FHIR Quiz|InteropGame|FHIRSquire|\bFPAS\b|Plumly/i, 'Archived project; do not advertise it'],
   [/claude-3-5-sonnet|claude-3-opus/, 'Retired model id'],
+  [/\bSOW ?\d+\b|prepared (by [^.]* )?for NCQA/i, 'Client deliverable; papers use public sources only'],
 ];
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p, out);
-    else if (/\.(tsx?|mjs|js)$/.test(name)) out.push(p);
+    else if (/\.(tsx?|mjs|js|mdx)$/.test(name)) out.push(p);
   }
   return out;
 }
 
-const isComment = (line) => /^\s*(\/\/|\*|\/\*|\{\/\*)/.test(line);
+// In MDX a line starting with `*` is a bullet or **bold** copy, so only `{/*` counts there.
+const isComment = (line, mdx) => (mdx ? /^\s*\{\/\*/ : /^\s*(\/\/|\*|\/\*|\{\/\*)/).test(line);
 
 let failures = 0;
 for (const file of walk(SRC)) {
@@ -55,7 +57,7 @@ for (const file of walk(SRC)) {
   readFileSync(file, 'utf8')
     .split('\n')
     .forEach((line, i) => {
-      if (isComment(line)) return;
+      if (isComment(line, file.endsWith('.mdx'))) return;
       for (const [re, why, allow = []] of RULES) {
         if (allow.includes(rel)) continue;
         if (re.test(line)) {
