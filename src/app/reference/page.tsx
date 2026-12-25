@@ -96,7 +96,7 @@ const TRACKS: Track[] = [
         href: 'https://openquality.us',
         kind: 'Open source',
         title: 'Open Quality',
-        desc: '52 CMS eCQM packages for 2026 (CC0) with MIT-licensed tooling, provenance checked in CI, and CQL and SQL side by side.',
+        desc: '52 CMS eCQM packages for 2026 with MIT-licensed tooling, provenance checked in CI, and CQL and SQL side by side.',
         external: true,
       },
     ],
